@@ -25,16 +25,17 @@ const customError = require('./cutomError/customError');
 let errorHandler = require('./errorHandler/errorHandler')
 require('./webSockets/websockets')
 const rateLimit  = require('express-rate-limit');
-
+const cors = require('cors')
 const checkingratelimit =  rateLimit({
     windowMs:1 * 60 * 1000,
-    max:1,
+    max:20,
     message:"u reached the limits",
     handler:function (re,res,next){
         console.log("Rate limit reached — calling next()");
         next(new customError('Rate limit reached',404))
     }
 })
+app.use(cors())
 app.use(checkingratelimit)
 app.set('view engine','ejs')
 app.set('views','ejsFolder')
